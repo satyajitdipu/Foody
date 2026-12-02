@@ -1,70 +1,39 @@
-# Getting Started with Create React App
+# Foody
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A food-ordering front end built with React. You browse a menu split into categories, add dishes to a cart, change quantities, and "place" an order after logging in.
 
-## Available Scripts
+This was an early React project of mine, so everything runs in the browser: there is no backend, and the cart lives in `localStorage`.
 
-In the project directory, you can run:
+## What it does
 
-### `npm start`
+- **Menu by category:** breakfast, lunch, dinner, burgers, chicken, pizzas and desserts, each on its own route. The dishes come from `food-itmes.json`.
+- **Cart:** add and remove items, change quantities, and see the running total. The cart survives a page refresh.
+- **Login:** demo users are loaded from the public JSONPlaceholder API. Sign in with one of their emails as the username and their `username` as the password.
+- **Protected pages:** user details and the order confirmation page only open when you are logged in.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+React 18, React Router 6, Bootstrap 5 / Reactstrap, Sass.
 
-### `npm test`
+## Running it
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm start
+```
 
-### `npm run build`
+Then open http://localhost:3000.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project layout
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+src/App.js              routes
+src/component/          one component per page (Food, Breakfast, Lunch, Cart, Login, ...)
+src/component/*.scss    page styles
+food-itmes.json         menu data
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Known limits
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Login is a demo only: it checks against a public test API in the browser and is not secure.
+- Orders are not sent anywhere.
